@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StrömstadOperan – Opera vid havet</title>
+<meta name="description" content="StrömstadOperan – Norra Bohusläns enda musikdramatiska scen. Opera, konserter och kultur vid havet i Strömstad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --marin:#001B2E;
+    --guld:#C99C3A;
+    --guld-ljus:#E3C57E;
+    --skum:#F7F4EC;
+    --hav-ljus:#EAF0F4;
+    --text:#1d2a33;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Jost', 'Segoe UI', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--text);background:var(--skum);line-height:1.6;font-weight:300}
+  h1,h2,h3{font-family:var(--serif);color:var(--marin);font-weight:500}
+
+  /* ---------- Nav ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(247,244,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,27,46,.08)}
+  nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.2rem}
+  .logo-mini{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+  .logo-mini svg{height:40px;width:auto}
+  .logo-mini .wordmark{font-family:var(--serif);font-size:1.05rem;letter-spacing:.18em;color:var(--marin)}
+  .logo-mini .wordmark b{color:var(--guld);font-weight:500}
+  .navlinks{display:flex;gap:1.6rem;list-style:none;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+  .navlinks a{color:var(--marin);text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent;transition:border-color .2s}
+  .navlinks a:hover{border-color:var(--guld)}
+  .nav-cta{background:var(--guld);color:#fff !important;padding:.45rem 1.1rem !important;border-radius:2px}
+  .nav-cta:hover{background:#b78a2e;border-color:transparent !important}
+  .burger{display:none;background:none;border:none;font-size:1.6rem;color:var(--marin);cursor:pointer}
+
+  /* ---------- Hero ---------- */
+  .hero{background:linear-gradient(180deg,var(--marin) 0%, #06283e 70%, #0b3350 100%);color:#fff;text-align:center;padding:5rem 1rem 0;position:relative;overflow:hidden}
+  .hero-logo svg{width:min(340px,70vw);height:auto}
+  .hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:.22em;margin-top:1.6rem;font-weight:500}
+  .hero h1 b{color:var(--guld-ljus);font-weight:500}
+  .tagline{letter-spacing:.5em;text-transform:uppercase;font-size:.85rem;color:var(--guld-ljus);margin:.9rem 0 1.4rem}
+  .tagline::before,.tagline::after{content:"—";margin:0 .8rem;color:rgba(255,255,255,.4)}
+  .hero p.intro{max-width:560px;margin:0 auto 2rem;color:rgba(255,255,255,.85);font-size:1.05rem}
+  .hero .cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:4.5rem}
+  .btn{display:inline-block;padding:.8rem 1.9rem;border-radius:2px;text-decoration:none;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;transition:all .2s}
+  .btn-gold{background:var(--guld);color:#fff}
+  .btn-gold:hover{background:#b78a2e}
+  .btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
+  .btn-ghost:hover{border-color:var(--guld-ljus);color:var(--guld-ljus)}
+  .vagor{display:block;width:100%;height:70px;margin-bottom:-1px}
+
+  /* ---------- Sections ---------- */
+  section{max-width:1100px;margin:0 auto;padding:4.5rem 1.2rem}
+  .section-head{text-align:center;margin-bottom:2.8rem}
+  .section-head h2{font-size:2.1rem;letter-spacing:.06em}
+  .section-head .under{width:70px;height:2px;background:var(--guld);margin:.9rem auto 0}
+  .section-head p{max-width:620px;margin:.9rem auto 0;color:#4a5a64}
+
+  /* Program */
+  .kort-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+  .kort{background:#fff;border-top:3px solid var(--guld);box-shadow:0 2px 14px rgba(0,27,46,.07);padding:1.6rem;display:flex;flex-direction:column}
+  .kort .datum{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--guld);margin-bottom:.5rem}
+  .kort h3{font-size:1.45rem;margin-bottom:.5rem}
+  .kort p{font-size:.95rem;color:#4a5a64;flex:1}
+  .kort .plats{margin-top:1rem;font-size:.85rem;color:var(--marin);letter-spacing:.04em}
+  .kort .plats::before{content:"⚓ ";color:var(--guld)}
+  .kort a.mer{margin-top:.9rem;color:var(--marin);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--guld)}
+  .turne{background:var(--hav-ljus);border-top:3px solid var(--marin)}
+  details.turnelista summary{cursor:pointer;color:var(--marin);font-size:.9rem;letter-spacing:.08em;margin-top:.8rem}
+  details.turnelista ul{list-style:none;margin-top:.7rem;font-size:.88rem;columns:1}
+  details.turnelista li{padding:.15rem 0;border-bottom:1px dashed rgba(0,27,46,.12)}
+  details.turnelista li b{color:var(--guld);font-weight:500}
+
+  /* Om oss */
+  .om{background:#fff}
+  .om-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:start}
+  .om h2{font-size:2rem;margin-bottom:1rem}
+  .om p{margin-bottom:1rem;color:#3c4c56}
+  .symboler{display:flex;gap:1.6rem;margin-top:1.6rem}
+  .symbol{text-align:center;flex:1}
+  .symbol .ikon{font-size:1.8rem;color:var(--guld)}
+  .symbol h4{font-family:var(--serif);color:var(--marin);margin:.3rem 0 .2rem;font-size:1.05rem}
+  .symbol p{font-size:.8rem;color:#5a6a74;margin:0}
+  .styrelse{background:var(--hav-ljus);padding:1.8rem;border-radius:2px}
+  .styrelse h3{margin-bottom:1rem;font-size:1.3rem}
+  .styrelse ul{list-style:none}
+  .styrelse li{padding:.45rem 0;border-bottom:1px solid rgba(0,27,46,.08);font-size:.95rem}
+  .styrelse li span{color:#5a6a74;font-size:.82rem;display:block}
+
+  /* Stöd oss */
+  .stod .kort h3{font-size:1.3rem}
+  .swishruta{background:var(--marin);color:#fff;padding:1rem 1.2rem;border-radius:2px;margin-top:1rem;font-size:.95rem}
+  .swishruta b{color:var(--guld-ljus);letter-spacing:.05em}
+
+  /* Partners */
+  .partners{background:#fff;text-align:center}
+  .partnerlogos{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem;margin-top:2rem;align-items:center}
+  .plogo{font-family:var(--serif);font-size:1.1rem;color:var(--marin);border:1px solid rgba(0,27,46,.15);padding:1.1rem 1.6rem;border-radius:2px;min-width:180px}
+  .plogo span{display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--guld);margin-top:.3rem}
+
+  /* Arkiv / galleri */
+  .galleri{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+  .gbild{position:relative;overflow:hidden;border-radius:2px;box-shadow:0 2px 14px rgba(0,27,46,.12);aspect-ratio:4/3;background:var(--hav-ljus)}
+  .gbild img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .gbild:hover img{transform:scale(1.04)}
+  .gbild figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,27,46,.88));color:#fff;padding:2rem .9rem .7rem;font-size:.88rem}
+  .gbild figcaption b{font-family:var(--serif);font-size:1.05rem;font-weight:500;display:block}
+  .gbild figcaption span{color:var(--guld-ljus);font-size:.75rem;letter-spacing:.08em}
+  .fotokred{text-align:center;font-size:.78rem;color:#7a8a94;margin-top:1.2rem}
+
+  /* Kontakt / footer */
+  footer{background:var(--marin);color:rgba(255,255,255,.85);padding:0}
+  .footer-inner{max-width:1100px;margin:0 auto;padding:3.5rem 1.2rem 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.5rem}
+  footer h3{color:#fff;font-size:1.25rem;margin-bottom:.9rem}
+  footer a{color:var(--guld-ljus);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer p{font-size:.92rem;margin-bottom:.5rem}
+  .fyr{font-size:.8rem;color:rgba(255,255,255,.55);text-align:center;padding:1.2rem;border-top:1px solid rgba(255,255,255,.12)}
+  .vagor-fot{display:block;width:100%;height:60px;background:var(--skum)}
+
+  @media(max-width:760px){
+    .navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:var(--skum);flex-direction:column;padding:1.2rem;gap:1rem;border-bottom:1px solid rgba(0,27,46,.1)}
+    .navlinks.open{display:flex}
+    .burger{display:block}
+    .om-inner{grid-template-columns:1fr}
+    .symboler{flex-direction:column;gap:1rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="logo-mini" href="#hem" aria-label="StrömstadOperan – hem">
+      <img src="https://usercontent.one/wp/www.stromstadoperan.se/wp-content/uploads/2026/07/Logga-SO-CHat-768x576.png" alt="StrömstadOperan" style="height:52px;width:auto">
+    </a>
+    <button class="burger" aria-label="Meny" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+    <ul class="navlinks">
+      <li><a href="#program">Program</a></li>
+      <li><a href="#om">Om oss</a></li>
+      <li><a href="#stod">Stöd oss</a></li>
+      <li><a href="#partners">Partners</a></li>
+      <li><a href="#arkiv">Arkiv</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a class="nav-cta" href="#program">Boka biljett</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="hem">
+  <div class="hero-logo">
+    <img src="https://usercontent.one/wp/www.stromstadoperan.se/wp-content/uploads/2026/07/Logga-SO-CHat-768x576.png" alt="StrömstadOperan – ny logotyp" style="width:min(360px,75vw);height:auto;background:#fff;border-radius:4px;padding:1rem;box-shadow:0 8px 40px rgba(0,0,0,.35)">
+  </div>
+  <div class="tagline">Opera vid havet</div>
+  <p class="intro">Norra Bohusläns enda musikdramatiska scen. Sedan 2012 fyller vi Strömstad med opera, konserter och möten – vid Skagerack, under bar himmel och nära publiken.</p>
+  <div class="cta-row">
+    <a class="btn btn-gold" href="#program">Boka biljett</a>
+    <a class="btn btn-ghost" href="#stod">Stöd oss</a>
+  </div>
+  <svg class="vagor" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C240,80 480,0 720,35 C960,70 1200,10 1440,45 L1440,70 L0,70 Z" fill="#F7F4EC"/>
+  </svg>
+</div>
+
+<!-- ================= PROGRAM ================= -->
+<section id="program">
+  <div class="section-head">
+    <h2>Program 2026</h2>
+    <div class="under"></div>
+    <p>Biljetter och förbokning: <a href="mailto:info@stromstadoperan.se">info@stromstadoperan.se</a> · Fri entré där inget annat anges.</p>
+  </div>
+  <div class="kort-grid">
+    <div class="kort turne">
+      <div class="datum">26 juni – 9 augusti</div>
+      <h3>Pop up-opera på turné</h3>
+      <p>Charlotta Huldt tar operan dit människorna är – slott, bryggor, dansbanor och torg längs kusten.</p>
+      <details class="turnelista">
+        <summary>Visa alla turnédatum</summary>
+        <ul>
+          <li><b>26–28 jun</b> Elghammar Slott – SOCKER</li>
+          <li><b>5 jul</b> Blomsholm, Catharinaskogen kl 19</li>
+          <li><b>9 jul</b> Mjösund, Utsiktsberget kl 18</li>
+          <li><b>11 jul</b> Hunnebostrand kl 13 · Resö Kyrkvikens camping kl 17</li>
+          <li><b>12 jul</b> Sannäs dansbana kl 18</li>
+          <li><b>14 jul</b> Franska Residenset, Stockholm</li>
+          <li><b>17 jul</b> Lysekil, Villa Bro kl 18</li>
+          <li><b>18 jul</b> Fjällbacka, Ingrid Bergmans torg kl 18</li>
+          <li><b>19 jul</b> Fjälla Trädgård kl 18</li>
+          <li><b>22 jul</b> Gunnebo Slott kl 17 & 19</li>
+          <li><b>24–25 jul</b> Hammenhögs festivalen</li>
+          <li><b>28 jul</b> Pridefestivalen i Spånga</li>
+          <li><b>29 jul</b> Lomma, Biblioteksbryggan kl 18</li>
+          <li><b>30 jul</b> Ystad, Norra Promenaden kl 19</li>
+          <li><b>31 jul</b> Bjärred, Långabryggan kl 18</li>
+          <li><b>1 aug</b> Simrishamn, Lilla Slottet kl 18</li>
+          <li><b>4 aug</b> Skanörs hamn o dansbana kl 18</li>
+        </ul>
+      </details>
+      <div class="plats">Längs hela kusten</div>
+    </div>
+    <div class="kort">
+      <div class="datum">Pridefestivalen · Strömstad</div>
+      <h3>StrömstadOperan firar Pride</h3>
+      <p>Pridefrukost kl 08.30, filmvisning av operafilmen <em>SOCKER</em> kl 09.00, tackkonsert med Charlotta Huldt kl 17.15 och <em>Farinelli</em> kl 18.00. Hela dagen inkl. medlemskap 200 kr, barn fri entré.</p>
+      <div class="plats">Skagerack, Strömstad</div>
+      <a class="btn btn-gold" style="margin-top:1rem;text-align:center" href="mailto:info@stromstadoperan.se?subject=Biljettbokning%20Pride-dagen">Boka biljett</a>
+    </div>
+    <div class="kort">
+      <div class="datum">24 augusti kl 18 · Fri entré</div>
+      <h3>Trollflöjten i Tensta</h3>
+      <p>Mozarts folkliga operasaga i regi av Charlotta Huldt – med operasångare, musiker samt barn och unga från Saraswathy Kalakendra. I samarbete med Tensta stadsdelsförvaltning.</p>
+      <div class="plats">Tensta Konsthall, Stockholm</div>
+      <a class="mer" href="#program">Läs mer & medverkande</a>
+    </div>
+    <div class="kort">
+      <div class="datum">Trettondagshelgen · januari 2027</div>
+      <h3>Julkonsert med Tre Prima Primadonnor</h3>
+      <p>Förra årets uppskattade konsert återvänder kring trettondagen. Datum och lokal presenteras inom kort.</p>
+      <div class="plats">Strömstad</div>
+      <a class="mer" href="#kontakt">Håll mig uppdaterad</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OM OSS ================= -->
+<section class="om" id="om">
+  <div class="om-inner">
+    <div>
+      <h2>Opera nära publiken sedan 2012</h2>
+      <p>StrömstadOperan grundades av operasångerskan Charlotta Huldt ur kärleken till norra Bohuslän och till operan. Sedan starten med Pergolesis <em>La Serva Padrona</em> 2012 har föreningen satt upp <em>Carmen</em>, <em>Orfeus och Eurydike</em>, <em>Don Giovanni</em>, <em>Trollflöjten</em> och många fler produktioner – ofta utomhus, alltid nära publiken.</p>
+      <p>Sedan 2021 drivs verksamheten som ideell förening. Vi profilerar Strömstad som kulturstad och lockar besökare från hela Sverige – och vi tror på allas möjlighet att delta: på scen, bakom scenen och i publiken.</p>
+      <div class="symboler">
+        <div class="symbol"><div class="ikon">〜</div><h4>Havet</h4><p>Bohusläns kust, Skagerack, rörelse och frihet</p></div>
+        <div class="symbol"><div class="ikon">☀</div><h4>Solen</h4><p>Ljuset, de många mötena och välkomnandet</p></div>
+        <div class="symbol"><div class="ikon">⛵</div><h4>Seglet</h4><p>Öppenhet, möten och kulturturism över gränser</p></div>
+      </div>
+    </div>
+    <aside class="styrelse">
+      <h3>Styrelsen</h3>
+      <ul>
+        <li>Charlotta Huldt <span>Ordförande & konstnärlig ledare</span></li>
+        <li>Edvin Ramberg <span>Sekreterare</span></li>
+        <li>Lena <span>Kassör</span></li>
+        <li>Gunilla Sandin <span>Ledamot</span></li>
+        <li>Stefan Engeseth <span>Ledamot</span></li>
+        <li>Anne Marie Klouda <span>Ledamot</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= STÖD OSS ================= -->
+<section class="stod" id="stod">
+  <div class="section-head">
+    <h2>Stöd StrömstadOperan</h2>
+    <div class="under"></div>
+    <p>Din insats gör det möjligt att fortsätta ge opera av hög konstnärlig klass i norra Bohuslän.</p>
+  </div>
+  <div class="kort-grid">
+    <div class="kort">
+      <h3>Bli medlem – 200 kr/år</h3>
+      <p>Var med i planeringen av föreställningar och verksamhet. Ta del av information, medlemsförmåner och rabatter.</p>
+      <div class="swishruta">Swish <b>123 647 55 94</b><br>Bankgiro <b>5661-6428</b><br><small>Skriv namn och e-post i meddelandet</small></div>
+    </div>
+    <div class="kort">
+      <h3>Bli biljettambassadör</h3>
+      <p>Samla vänner, kollegor och familj! Vid köp av 10 biljetter bjuder vi på en extra – vid 20 biljetter två, och så vidare.</p>
+      <div class="plats">Kontakta Charlotta Huldt · 0703-19 49 11</div>
+    </div>
+    <div class="kort">
+      <h3>Sponsor & samarbetspartner</h3>
+      <p>Synas tillsammans med norra Bohusläns enda musikdramatiska scen – och bidra till att Strömstad växer som kulturstad.</p>
+      <div class="plats">charlotta@stromstadoperan.se</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTNERS ================= -->
+<section class="partners" id="partners">
+  <div class="section-head">
+    <h2>Partners & bidragsgivare</h2>
+    <div class="under"></div>
+    <p>StrömstadOperans verksamhet möjliggörs med stöd av:</p>
+  </div>
+  <div class="partnerlogos">
+    <div class="plogo">Strömstads kommun<span>Huvudpartner</span></div>
+    <div class="plogo">Västra Götalandsregionen<span>Regionalt stöd</span></div>
+    <div class="plogo">Svenska Postkodstiftelsen<span>Projektstöd</span></div>
+    <div class="plogo">ABF Strömstad<span>Samarbete</span></div>
+    <div class="plogo">Strömstads Köpmannaförening<span>Samarbete</span></div>
+    <div class="plogo">Skee Hembygdsförening<span>Samarbete</span></div>
+  </div>
+</section>
+
+<!-- ================= ARKIV ================= -->
+<section id="arkiv">
+  <div class="section-head">
+    <h2>Ur arkivet</h2>
+    <div class="under"></div>
+    <p>Ett urval av tidigare produktioner – 14 år av opera i Strömstad.</p>
+  </div>
+  <div class="galleri">
+    <figure class="gbild">
+      <img src="https://usercontent.one/wp/www.stromstadoperan.se/wp-content/uploads/2024/07/IMG_5457-1024x770.jpg" alt="Trollflöjten på scen i Strömstads Fiskeauktion 2024" loading="lazy">
+      <figcaption><b>Trollflöjten</b><span>Strömstads Fiskeauktion · 2024</span></figcaption>
+    </figure>
+    <figure class="gbild">
+      <img src="https://usercontent.one/wp/www.stromstadoperan.se/wp-content/uploads/2024/07/IMG_5443-1024x779.jpg" alt="Ensemblen i Trollflöjten 2024" loading="lazy">
+      <figcaption><b>Trollflöjten – ensemblen</b><span>Strömstad · 2024</span></figcaption>
+    </figure>
+    <figure class="gbild">
+      <img src="https://usercontent.one/wp/www.stromstadoperan.se/wp-content/uploads/2024/07/IMG_5459-1024x578.jpg" alt="Scenbild ur Trollflöjten 2024" loading="lazy">
+      <figcaption><b>Trollflöjten – scenbild</b><span>Strömstad · 2024</span></figcaption>
+    </figure>
+    <figure class="gbild">
+      <img src="https://usercontent.one/wp/www.stromstadoperan.se/wp-content/uploads/2024/02/Lotti-och-Casper-affischbild-755x1024.jpg" alt="Orfeus och Eurydike vid Södra Rossö" loading="lazy">
+      <figcaption><b>Orfeus och Eurydike</b><span>Blomsholm & Näsinge kyrka · 2022</span></figcaption>
+    </figure>
+    <figure class="gbild">
+      <img src="https://usercontent.one/wp/www.stromstadoperan.se/wp-content/uploads/2022/04/Carmen-ensemble.jpeg" alt="Ensemblen i Carmen sommaren 2014" loading="lazy">
+      <figcaption><b>Carmen</b><span>Sommaren 2014</span></figcaption>
+    </figure>
+    <figure class="gbild">
+      <img src="https://usercontent.one/wp/www.stromstadoperan.se/wp-content/uploads/2025/07/Charlotta-med-noter-780x1024.jpg" alt="Charlotta Huldt med noter" loading="lazy">
+      <figcaption><b>Pop up-opera på turné</b><span>Sommarturné · 2025</span></figcaption>
+    </figure>
+  </div>
+  <p class="fotokred">Foto: Jan Palmblad, Lasse Fredriksson m.fl. · Bilderna laddas från nuvarande stromstadoperan.se – ersätts med optimerade versioner i skarp version.</p>
+</section>
+
+<!-- ================= FOOTER / KONTAKT ================= -->
+<svg class="vagor-fot" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,20 C240,60 480,0 720,30 C960,60 1200,5 1440,35 L1440,60 L0,60 Z" fill="#001B2E"/>
+</svg>
+<footer id="kontakt">
+  <div class="footer-inner">
+    <div>
+      <h3>StrömstadOperan</h3>
+      <p>Ideella föreningen StrömstadOperan<br>Norra Bohusläns enda musikdramatiska scen.</p>
+      <p style="letter-spacing:.3em;font-size:.75rem;color:#C99C3A">OPERA VID HAVET</p>
+    </div>
+    <div>
+      <h3>Kontakt</h3>
+      <p><a href="mailto:info@stromstadoperan.se">info@stromstadoperan.se</a></p>
+      <p>Charlotta Huldt, ordförande<br>0703-19 49 11</p>
+    </div>
+    <div>
+      <h3>Medlemskap & stöd</h3>
+      <p>Swish 123 647 55 94<br>Bankgiro 5661-6428</p>
+      <p><a href="#stod">Läs mer om hur du kan stötta →</a></p>
+    </div>
+  </div>
+  <div class="fyr">© 2026 Ideella föreningen StrömstadOperan · Org-uppgifter · Följ oss: Facebook · Instagram</div>
+</footer>
+
+</body>
+</html>
